@@ -2,38 +2,26 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
-use App\Models\Post;
 use App\Models\User;
-
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        $categories = [
-            'Technology',
-            'Health',
-            'Science',
-            'Sports',
-            'Politics',
-            'Entertainment',
-        ];
+        User::firstOrCreate(
+            ['email' => 'demo@sdghub.test'],
+            [
+                'name' => 'Demo Author',
+                'username' => 'demoauthor',
+                'email_verified_at' => now(),
+                'password' => Hash::make('password'),
+            ]
+        );
 
-        foreach ($categories as $category) {
-            Category::create(['name' => $category]);
-        }
-
-//        User::factory()->create([
-//            'name' => 'Test User',
-//            'username' => 'testuser',
-//            'email' => 'test@example.com'
-//        ]);
-//        Post::factory(100)->create();
+        $this->call([
+            CategorySeeder::class,
+        ]);
     }
 }
