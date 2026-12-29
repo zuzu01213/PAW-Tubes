@@ -5,15 +5,10 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\User;
-
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         $categories = [
@@ -26,14 +21,19 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($categories as $category) {
-            Category::create(['name' => $category]);
+            Category::firstOrCreate(['name' => $category]);
         }
 
-//        User::factory()->create([
-//            'name' => 'Test User',
-//            'username' => 'testuser',
-//            'email' => 'test@example.com'
-//        ]);
-//        Post::factory(100)->create();
+        User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'username' => 'testuser',
+                'password' => bcrypt('password'),
+            ]
+        );
+
+        User::factory(4)->create();
+        Post::factory(15)->create();
     }
 }
