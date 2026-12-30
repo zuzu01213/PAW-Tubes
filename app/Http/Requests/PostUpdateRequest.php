@@ -29,4 +29,23 @@ class PostUpdateRequest extends FormRequest
             'published_at' => ['nullable', 'date'],
         ];
     }
+
+    /**
+     * Custom validation messages in Indonesian.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'image.image' => 'File yang diunggah harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus berupa jpeg, png, jpg, gif, svg, atau webp.',
+            'image.max' => 'Ukuran gambar maksimal 2MB.',
+            'title.required' => 'Judul artikel wajib diisi.',
+            'content.required' => 'Isi artikel wajib diisi.',
+            'category_id.required' => 'Kategori artikel wajib dipilih.',
+            'category_id.exists' => 'Kategori yang dipilih tidak valid.',
+            'published_at.date' => 'Format tanggal publikasi tidak valid.',
+        ];
+    }
 }
